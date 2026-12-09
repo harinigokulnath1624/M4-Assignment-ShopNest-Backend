@@ -1,6 +1,7 @@
 const express = require("express");
 const { body } = require("express-validator");
 const { register, login } = require("../controllers/authController");
+const { ensureAdminAccount } = require("../scripts/seedAdmin");
 const router = express.Router();
 
 const emailValidation = body("email")
@@ -33,5 +34,7 @@ router.post(
   body("password").isString().notEmpty().withMessage("Password is required."),
   login,
 );
+
+router.post("/create-admin", ensureAdminAccount);
 
 module.exports = router;
