@@ -1,6 +1,10 @@
 const express = require("express");
 const { body } = require("express-validator");
-const { register, login } = require("../controllers/authController");
+const {
+  register,
+  login,
+  registerAdmin,
+} = require("../controllers/authController");
 const { ensureAdminAccount } = require("../scripts/seedAdmin");
 const router = express.Router();
 
@@ -35,6 +39,6 @@ router.post(
   login,
 );
 
-router.post("/create-admin", ensureAdminAccount);
+router.post("/create-admin", registerAdmin);
 
 module.exports = router;
