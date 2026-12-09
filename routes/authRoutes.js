@@ -5,7 +5,6 @@ const {
   login,
   registerAdmin,
 } = require("../controllers/authController");
-const { ensureAdminAccount } = require("../scripts/seedAdmin");
 const router = express.Router();
 
 const emailValidation = body("email")
